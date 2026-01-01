@@ -1,0 +1,115 @@
+<div class="grid flex justify-content-center">
+  <div class="card p-fluid col-4 mt-6" >
+
+    <div class="col-12">
+      <p-floatlabel class="w-full">
+        <input class="w-12"
+               pInputText id="produto"
+               [(ngModel)]="nome_Produto"
+               autocomplete="off" />
+        <label for="produto">Produto</label>
+      </p-floatlabel>
+    </div>
+    <div class="flex flex-col md:flex-row gap-4 mb-4 justify-content-between">
+      <div class="col-3">
+        <p-input-number [style]="{'width': '120px'}"
+                        [inputStyle]="{'width': '100%'}"
+                        [(ngModel)]="quantidade_Produto"
+                        [showButtons]="true"
+                        buttonLayout="horizontal"
+                        inputId="horizontal"
+                        spinnerMode="horizontal"
+                        [step]="1"
+                        id="qtd">
+        </p-input-number>
+      </div>
+      <div class="col-6 ">
+        <p-floatlabel>
+          <p-inputNumber
+            [(ngModel)]="valor_Unitario"
+            mode="currency"
+            currency="BRL"
+            locale="pt-BR"
+            class="w-full"
+            inputStyleClass="w-full" />
+        </p-floatlabel>
+      </div>
+    </div>
+
+
+    <p-button
+      label="Adicionar Produto"
+      icon="pi pi-plus"
+      (onClick)="adicionar()"
+      class="w-full"
+      styleClass="w-full">
+    </p-button>
+  </div>
+
+  <div class="card mt-3">
+    <p-scrollPanel [style]="{ width: '100%', height: '400px' }">
+      <p-table [value]="itens()"
+               [tableStyle]="{ 'min-width': '50rem' }"
+               [scrollable]="true"
+               scrollHeight="400px">
+        <ng-template #header>
+          <tr>
+            <th pSortableColumn="nome_Produto">
+              <div class="flex items-center gap-2">
+                PRODUTOS
+                <p-sortIcon field="code" />
+              </div>
+            </th>
+            <th pSortableColumn="quantidade_Produto">
+              <div class="flex items-center gap-2">
+                QTD
+                <p-sortIcon field="code" />
+              </div>
+            <th pSortableColumn="valor_Unitario">
+              <div class="flex items-center gap-2">
+                VALOR
+                <p-sortIcon field="code" />
+              </div>
+            </th>
+
+            <th pSortableColumn="sub_Total_Produtos">
+              <div class="flex items-center gap-2">
+                TOTAL
+                <p-sortIcon field="code" />
+              </div>
+            </th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-item>
+          <tr>
+            <td>{{item.nome_Produto.toUpperCase()}}</td>
+            <td>{{item.quantidade_Produto}}</td>
+            <td>{{item.valor_Unitario | currency:'BRL'}}
+              <span *ngIf="item.tipoVariacao === 2"  class="text-red-500">
+                <i class="pi pi-arrow-up" style="font-size: 10px"></i>
+                {{item.percentualVariacao}}
+              </span>
+              <span *ngIf="item.tipoVariacao === 1" class="text-green-500"><i class="pi pi-arrow-down" style="font-size: 10px"></i> {{item.percentualVariacao}}</span>
+            </td>
+            <td>{{item.valor_Unitario * item.quantidade_Produto | currency:'BRL'}}</td>
+            <td>
+              <p-button icon="pi pi-trash" [rounded]="true" [raised]="true" severity="danger" (onClick)="remover(item.itemListaCompra_Id)"/>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-scrollPanel>
+  </div>
+  <div class="bg-primary w-10 flex justify-content-center mt-4 ">
+    <h2>Total: {{ totalLista() | currency:'BRL' }}</h2>
+  </div>
+
+</div>
+
+
+
+
+
+
+

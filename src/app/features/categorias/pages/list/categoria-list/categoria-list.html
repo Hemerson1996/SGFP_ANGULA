@@ -1,0 +1,59 @@
+<h2>Lista de Categorias</h2>
+
+<a routerLink="novo">Nova Categoria</a>
+
+<table border="1">
+  <thead>
+  <tr>
+    <th>Nome</th>
+    <th>Ações</th>
+  </tr>
+  </thead>
+
+  <tbody>
+    @for (c of categories(); track c.id) {
+      <tr>
+        <td>{{ c.nome }}</td>
+        <td>
+          <a [routerLink]="['editar', c.id]">Editar</a>
+          <button (click)="excluir(c.id)">Excluir</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+<div class="mb-4 p-8">
+  <p-card header="Categorias">
+    <p-table [value]="categories()" [tableStyle]="{ 'min-max': '50rem' }">
+      <ng-template #header>
+        <tr>
+          <th>Nome</th>
+          <th>Status</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-categoria>
+        <tr>
+          <td>{{ categoria.nome }}</td>
+          <td>{{ categoria.status }}</td>
+          <td>
+            <button pButton severity="danger">
+
+              <div class="card flex justify-center gap-2">
+                <p-toast/>
+                <p-confirmpopup/>
+                <p-button (onClick)="confirm1($event,categoria.id)"  [outlined]="true">
+                  <i class="pi pi-trash" style="color: white"></i>
+                </p-button>
+              </div>
+            </button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>
+
+
+
+
+

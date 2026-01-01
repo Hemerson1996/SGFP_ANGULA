@@ -1,0 +1,12 @@
+<p-menu [model]="items" class="flex justify-center" >
+  <ng-template #start>
+        <span class="inline-flex items-center gap-1 px-2 py-2">
+            <span class="text-xl ">
+                SGFP
+            </span>
+        </span>
+  </ng-template>
+  <ng-template #submenuheader let-item>
+    <span class="text-primary font-bold">{{ item.label }}</span>
+  </ng-template>
+</p-menu>
